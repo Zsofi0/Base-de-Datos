@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model categoria {
+  idcategoria     Int        @id @default(autoincrement())
+  nombrecategoria String     @unique @db.VarChar(50)
+  producto        producto[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model cliente {
+  idcliente Int     @id @default(autoincrement())
+  nombre    String? @db.VarChar(50)
+  apellido  String? @db.VarChar(50)
+  genero    String? @db.VarChar(20)
+  telefono  String? @db.VarChar(20)
+  direccion String? @db.VarChar(150)
+  venta     venta[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model compra {
+  idcompra      Int             @id @default(autoincrement())
+  fechacompra   DateTime        @db.Date
+  total         Decimal         @db.Decimal(10, 2)
+  idproveedor   Int
+  proveedor     proveedor       @relation(fields: [idproveedor], references: [idproveedor], onUpdate: NoAction, map: "fk_compra_proveedor")
+  detallecompra detallecompra[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model detallecompra {
+  iddetallecompra Int     @id @default(autoincrement())
+  cantidad        Int
+  preciocompra    Decimal @db.Decimal(10, 2)
+  subtotal        Decimal @db.Decimal(10, 2)
+  idcompra        Int
+  idlote          Int
+  compra          compra  @relation(fields: [idcompra], references: [idcompra], onDelete: Cascade, onUpdate: NoAction, map: "fk_detallecompra_compra")
+  lote            lote    @relation(fields: [idlote], references: [idlote], onUpdate: NoAction, map: "fk_detallecompra_lote")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model detalleventa {
+  iddetalleventa Int     @id @default(autoincrement())
+  cantidad       Int
+  preciounitario Decimal @db.Decimal(10, 2)
+  subtotal       Decimal @db.Decimal(10, 2)
+  idventa        Int
+  idlote         Int
+  lote           lote    @relation(fields: [idlote], references: [idlote], onUpdate: NoAction, map: "fk_detalleventa_lote")
+  venta          venta   @relation(fields: [idventa], references: [idventa], onDelete: Cascade, onUpdate: NoAction, map: "fk_detalleventa_venta")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model empleado {
+  idempleado         Int      @id @default(autoincrement())
+  nombre             String   @db.VarChar(50)
+  apellido           String   @db.VarChar(50)
+  genero             String   @db.VarChar(20)
+  telefono           String   @db.VarChar(20)
+  documentoidentidad String   @unique @db.VarChar(20)
+  fechacontratacion  DateTime @db.Date
+  cargo              String   @db.VarChar(50)
+  venta              venta[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model lote {
+  idlote           Int             @id @default(autoincrement())
+  fechaelaboracion DateTime        @db.Date
+  fechavencimiento DateTime        @db.Date
+  idproducto       Int
+  detallecompra    detallecompra[]
+  detalleventa     detalleventa[]
+  producto         producto        @relation(fields: [idproducto], references: [idproducto], onUpdate: NoAction, map: "fk_lote_producto")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model pago {
+  idpago     Int      @id @default(autoincrement())
+  monto      Decimal  @db.Decimal(10, 2)
+  fechapago  DateTime @db.Date
+  metodopago String   @db.VarChar(30)
+  idventa    Int      @unique
+  venta      venta    @relation(fields: [idventa], references: [idventa], onDelete: Cascade, onUpdate: NoAction, map: "fk_pago_venta")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model producto {
+  idproducto   Int       @id @default(autoincrement())
+  nombre       String    @unique @db.VarChar(100)
+  peso         Decimal   @db.Decimal(10, 2)
+  presentacion String    @db.VarChar(20)
+  precioventa  Decimal   @db.Decimal(10, 2)
+  idcategoria  Int
+  lote         lote[]
+  categoria    categoria @relation(fields: [idcategoria], references: [idcategoria], onUpdate: NoAction, map: "fk_producto_categoria")
+}
+
+model proveedor {
+  idproveedor       Int      @id @default(autoincrement())
+  nombrerazonsocial String   @db.VarChar(100)
+  telefono          String   @db.VarChar(20)
+  direccion         String   @db.VarChar(150)
+  compra            compra[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model venta {
+  idventa      Int            @id @default(autoincrement())
+  fechaventa   DateTime       @db.Date
+  total        Decimal        @db.Decimal(10, 2)
+  idcliente    Int?
+  idempleado   Int
+  detalleventa detalleventa[]
+  pago         pago?
+  cliente      cliente?       @relation(fields: [idcliente], references: [idcliente], onUpdate: NoAction, map: "fk_venta_cliente")
+  empleado     empleado       @relation(fields: [idempleado], references: [idempleado], onUpdate: NoAction, map: "fk_venta_empleado")
+}
