@@ -1,11 +1,14 @@
 # Tarea Base-de-Datos
+
+```
     ____  ___   _____ ______   ____  ______   ____  ___  __________  _____
    / __ )/   | / ___// ____/  / __ \/ ____/  / __ \/   |/_  __/ __ \/ ___/
   / __  / /| | \__ \/ __/    / / / / __/    / / / / /| | / / / / / /\__ \ 
  / /_/ / ___ |___/ / /___   / /_/ / /___   / /_/ / ___ |/ / / /_/ /___/ / 
 /_____/_/  |_/____/_____/  /_____/_____/  /_____/_/  |_/_/  \____//____/  
-                                                                          
+```                                                                          
 Base de datos y aplicación web para **Texas Camba BBQ**, un restaurante de carnes ahumadas.
+```
   _____ _______  __    _    ____     ____    _    __  __ ____    _      ____  ____   ___  
  |_   _| ____\ \/ /   / \  / ___|   / ___|  / \  |  \/  | __ )  / \    | __ )| __ ) / _ \ 
    | | |  _|  \  /   / _ \ \___ \  | |     / _ \ | |\/| |  _ \ / _ \   |  _ \|  _ \| | | |
@@ -16,7 +19,7 @@ Base de datos y aplicación web para **Texas Camba BBQ**, un restaurante de carn
   / /\__ \ (_) |  _| | (_| |_____| \__ \ (_| | | | | (_| | (_) \ V / (_| | |              
  /___|___/\___/|_| |_|\__,_|       |___/\__,_|_| |_|\__,_|\___/ \_/ \__,_|_|              
                                                                                  
-
+```
 ## ¿Qué hace?
 
 La aplicación permite registrar y consultar la operación diaria del restaurante, respetando las reglas de negocio definidas en `docs/ReglasDelNegocio.docx`:
