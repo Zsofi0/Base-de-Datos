@@ -1,0 +1,13 @@
+services:
+  texas_postgres:
+    image: postgres:18-alpine
+    container_name: texas_postgres_container
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: texas_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./texas_pgdata:/var/lib/postgresql # Postgres 18 automatically creates ./texas_pgdata/18/docker
